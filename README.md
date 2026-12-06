@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.svg" alt="claude-agy-subagent logo" width="120">
+</p>
+
 <h1 align="center">claude-agy-subagent</h1>
 
 <p align="center">
