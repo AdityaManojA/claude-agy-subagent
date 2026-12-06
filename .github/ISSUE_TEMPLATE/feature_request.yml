@@ -1,0 +1,17 @@
+name: Idea or improvement
+description: Suggest a change to the skill, the runner or the docs
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change?
+      description: Keep it plain. No new dependencies beyond bash, python and agy.
+    validations:
+      required: true

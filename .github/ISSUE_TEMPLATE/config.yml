@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/AdityaManojA/claude-agy-subagent/discussions
+    about: Ask how to use it or share what you built with it.
+  - name: Security problem
+    url: https://github.com/AdityaManojA/claude-agy-subagent/security/advisories/new
+    about: Report privately, not in a public issue.

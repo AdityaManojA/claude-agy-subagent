@@ -2,6 +2,10 @@
 
 A Claude Code skill that lets Claude hand jobs to Antigravity's headless CLI (`agy`). The work runs on your Antigravity (Gemini) quota, and Claude checks the result.
 
+Claude plans and checks. agy does the heavy lifting. One skill file, one shell script, no extra dependencies.
+
+[Install](#install) · [Use](#use) · [Contributing](#contributing) · [License](#license)
+
 ## Install
 
 ```bash
@@ -41,6 +45,15 @@ echo "Summarise D:/notes/a.md and D:/notes/b.md in 5 bullets." | bash ~/.claude/
 - Headless agy cannot run shell commands: they need approval it cannot ask for. Let agy write the code, and have Claude run it.
 - Headless agy cannot list folders. Give it exact file paths.
 
+## Contributing
+
+Contributions are welcome: bug reports, test results on your OS, runner fixes, better prompt examples and doc fixes.
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the ground rules and how to open a pull request.
+- Ask questions or share what you built in [Discussions](https://github.com/AdityaManojA/claude-agy-subagent/discussions).
+- Report security problems privately: see [SECURITY.md](SECURITY.md).
+- Everyone here follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## License
 
-MIT
+[PolyForm Noncommercial 1.0.0](LICENSE). Use, change and share it freely for personal use, study, research, hobby projects, and use by non-profits, schools and public bodies. Commercial use is not allowed without permission: open an issue to ask.
