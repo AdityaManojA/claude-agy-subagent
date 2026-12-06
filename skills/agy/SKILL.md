@@ -39,6 +39,27 @@ PROMPT
 
 Runs longer than 9 minutes: set `AGY_TIMEOUT=1500s` and run the command in the background.
 
+## Chain several jobs in one agy process
+
+Each `agy -p` call pays about 22k tokens of fixed context. Turns sent to one running process read that from cache: measured 22,312 tokens for turn 1 and 2,135 for turn 2. When you have several jobs for the same folder (a fix list, a build then its fixes), run them as one chain:
+
+```bash
+python -I ~/.claude/skills/agy/scripts/agy-chain.py --id fixes -d <folder> -w -m low   --gate "node --check src/app.js && npm test" --retries 2 job1.md job2.md
+```
+
+- Each `.md` file holds its prompt between the first and last line that is exactly three backticks.
+- `--gate` runs after every turn. On failure, only its last 40 lines go back to agy as the next turn, at most `--retries` times. Make the gate print short, exact failures; that is what agy reads.
+- The model suffix is the reasoning effort: agy rejects `--effort low` with a `-medium` model. Pick the tier with `-m`.
+- Turns run one after another, so a later job may rely on an earlier one. For independent jobs that can run at once, separate `agy-run.sh` calls in parallel still finish sooner.
+- A cold resume (`--conversation` later) re-reads the whole history uncached: 68k against 22k fresh. Chain only back-to-back turns.
+
+## Spend less
+
+- **Name exact files and line ranges** in `read_first`. A one-spot fix that reads 25 lines costs about 27k (the floor is about 22k); one that browses costs 100k or more.
+- **Give agy a name card.** For a large codebase, keep one generated file listing every legal key, name and path, and point jobs at it instead of the source.
+- **Check before you look.** Run syntax checks and numeric checks first, and send only the failing lines back. Images cost the most to review.
+- **Low tier for one-spot fixes, medium for multi-file work.** High rarely paid for itself.
+
 ## Writing the prompt
 
 agy cannot ask questions and cannot run shell commands headless, so the prompt must hold everything it needs.

@@ -36,7 +36,7 @@ fi
 
 err=$(mktemp); trap 'rm -f "$err"' EXIT
 # 540s keeps agy under the 600s limit of a foreground Claude Code Bash call.
-out=$(cd "$dir" && "$AGY" -p "$prompt" --model "$model" --mode "$mode" "${extra[@]}" \
+out=$(cd "$dir" && "$AGY" -p "$prompt" --disable-slash-commands --model "$model" --mode "$mode" "${extra[@]}" \
       --output-format json --print-timeout "${AGY_TIMEOUT:-540s}" 2>"$err")
 rc=$?
 
