@@ -4,6 +4,10 @@ A Claude Code skill that lets Claude hand jobs to Antigravity's headless CLI (`a
 
 Claude plans and checks. agy does the heavy lifting. One skill file, one shell script, no extra dependencies.
 
+![Claude handing a job to agy, then checking the result](docs/demo.gif)
+
+<sub>A replay of a real run of the runner. The 29 s agy wait is shortened.</sub>
+
 [Install](#install) · [Use](#use) · [Contributing](#contributing) · [License](#license)
 
 ## Install
