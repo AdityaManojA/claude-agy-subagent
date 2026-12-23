@@ -71,6 +71,8 @@ echo "Summarise ~/notes/a.md and ~/notes/b.md in 5 bullets." | bash ~/.claude/sk
 
 `skills/agy/SKILL.md` has the flags, the exit codes and how to write a good agy prompt.
 
+New to this? [docs/HEADLESS_AGY_GUIDE.md](docs/HEADLESS_AGY_GUIDE.md) walks through setup, a test job, writing briefs and fixing common problems.
+
 ## How it works
 
 1. You ask Claude for something heavy and well-defined.
