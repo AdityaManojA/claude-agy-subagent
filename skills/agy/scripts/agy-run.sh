@@ -8,6 +8,8 @@
 # Exit: 0 ok, 1 agy error, 2 permission denied or empty answer, 3 quota low, 4 prompt too long
 set -u
 AGY=$(command -v agy || echo "${LOCALAPPDATA:-$HOME/AppData/Local}/agy/bin/agy.exe")
+# macOS has only python3; on Windows python3 can be a Store stub, so try python first.
+PY=$(command -v python || command -v python3) || { echo "agy-run: python not found on PATH" >&2; exit 1; }
 model=gemini-4-hydrogen-medium; dir=.; mode=plan; extra=()
 while getopts "m:d:a:w" o; do case $o in
   m) model=$OPTARG;; d) dir=$OPTARG;; a) extra+=(--add-dir "$OPTARG");; w) mode=accept-edits;; *) exit 64;;
@@ -21,13 +23,13 @@ prompt+=$'\n\n(Shell commands are blocked in this run. Use your file read/write 
 [ ${#prompt} -le 30000 ] || { echo "agy-run: prompt is ${#prompt} chars, over 30000. Point agy at files instead of pasting them." >&2; exit 4; }
 
 # Stop non-low jobs when the 5-hour quota window is under AGY_MIN_5H (default 20%).
-q=$("$AGY" usage --json 2>/dev/null | python -I -c "import json,sys
+q=$("$AGY" usage --json 2>/dev/null | "$PY" -I -c "import json,sys
 d=json.load(sys.stdin)
 b=[b for g in d['command']['data']['groups'] for b in g['buckets'] if b['window']=='5h'][0]
 print(b['remaining_fraction'], b['reset_time'])" 2>/dev/null)
 if [ -n "$q" ]; then
   set -- $q
-  if [[ $model != *-low ]] && python -I -c "import sys; sys.exit(0 if float(sys.argv[1]) < float(sys.argv[2]) else 1)" "$1" "${AGY_MIN_5H:-0.2}"; then
+  if [[ $model != *-low ]] && "$PY" -I -c "import sys; sys.exit(0 if float(sys.argv[1]) < float(sys.argv[2]) else 1)" "$1" "${AGY_MIN_5H:-0.2}"; then
     echo "agy-run: 5-hour window at $1 remaining, resets $2. Use a -low model, do it in Claude, or wait." >&2; exit 3
   fi
 else
@@ -36,12 +38,13 @@ fi
 
 err=$(mktemp); trap 'rm -f "$err"' EXIT
 # 540s keeps agy under the 600s limit of a foreground Claude Code Bash call.
-out=$(cd "$dir" && "$AGY" -p "$prompt" --disable-slash-commands --model "$model" --mode "$mode" "${extra[@]}" \
+# ${extra[@]+...}: macOS bash 3.2 treats an empty array as unset under set -u.
+out=$(cd "$dir" && "$AGY" -p "$prompt" --disable-slash-commands --model "$model" --mode "$mode" ${extra[@]+"${extra[@]}"} \
       --output-format json --print-timeout "${AGY_TIMEOUT:-540s}" 2>"$err")
 rc=$?
 
 # A run that was blocked still reports SUCCESS with an empty answer: treat that as a failure.
-printf '%s' "$out" | python -I -c "import json,sys
+printf '%s' "$out" | "$PY" -I -c "import json,sys
 raw=sys.stdin.read(); err=open(sys.argv[1],encoding='utf-8',errors='replace').read().strip()
 try: d=json.loads(raw)
 except Exception:

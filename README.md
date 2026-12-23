@@ -41,7 +41,7 @@ You need:
 
 - [Claude Code](https://code.claude.com/docs/en/overview)
 - The Antigravity CLI, installed and signed in (`agy models` should list models)
-- `bash` and `python` on PATH. On Windows, Git Bash works.
+- `bash` and `python` (or `python3`) on PATH. On Windows, Git Bash works.
 
 ```bash
 git clone https://github.com/AdityaManojA/claude-agy-subagent
@@ -93,7 +93,7 @@ echo "Summarise ~/notes/a.md and ~/notes/b.md in 5 bullets." | bash ~/.claude/sk
 
 ## Tested on
 
-Windows 11 with Git Bash and agy 1.5.25, using `gemini-4-hydrogen-low` and `-medium`. macOS and Linux are untested. If you run it there, please [open an issue](https://github.com/AdityaManojA/claude-agy-subagent/issues/new/choose) with the result.
+Windows 11 with Git Bash and agy 1.5.25, using `gemini-4-hydrogen-low` and `-medium`. Also macOS (Apple silicon, bash 3.2) with agy 1.6.3, using `gemini-4-hydrogen-low`. Linux is untested. If you run it there, please [open an issue](https://github.com/AdityaManojA/claude-agy-subagent/issues/new/choose) with the result.
 
 ## Contributing
 

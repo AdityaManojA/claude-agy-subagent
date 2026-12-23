@@ -10,7 +10,7 @@ Claude stays the orchestrator. agy does the bulk work. Claude checks the result.
 ## Requirements
 
 - Antigravity CLI installed and signed in: `agy --help` works, `agy models` lists models.
-- `bash` and `python` on PATH (Git Bash is fine on Windows).
+- `bash` and `python` on PATH (Git Bash is fine on Windows). On macOS, use `python3` wherever a command below says `python`.
 
 ## Run a job
 
